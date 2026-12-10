@@ -39,6 +39,11 @@ UID allocation is synchronized within a single Keycloak process. In a multi-node
 Releases are managed by [release-please](https://github.com/googleapis/release-please)
 from Conventional Commits. Use `fix:` for fixes, `feat:` for features, and mark
 breaking changes with `!` (for example, `feat!:`). Release-please opens or
-updates a release PR on `master`; merging that PR creates a GitHub release and
-publishes the versioned Maven artifact to GitHub Packages. Repository settings
-must allow GitHub Actions to create and approve pull requests.
+updates release PRs on `master`; merging a release PR with a non-`SNAPSHOT`
+version creates a GitHub release and publishes the versioned Maven artifact to
+GitHub Packages. The Maven strategy may also open a separate PR that only bumps
+the development version to `-SNAPSHOT`; that PR does not create a release.
+Repository settings must allow GitHub Actions to create and approve pull
+requests. The initial `1.0.1` release is explicitly configured; remove the
+`release-as` override from `release-please-config.json` after it is published
+so future releases are selected from Conventional Commits.
