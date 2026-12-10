@@ -4,7 +4,7 @@
 
     <groupId>de.fhswf.informatik</groupId>
     <artifactId>uidspi</artifactId>
-    <version>1.0.1-SNAPSHOT</version>
+    <version>1.0.1</version>
 
     <distributionManagement>
         <repository>
